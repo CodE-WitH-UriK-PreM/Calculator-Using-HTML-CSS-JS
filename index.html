@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🧮</text></svg>">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.11.0/math.min.js"></script>
+</head>
+<body>
+  <header>
+    <div class="theme-toggle">
+      <label for="themeSwitch" aria-label="Toggle light and dark theme">
+        <input type="checkbox" id="themeSwitch" aria-checked="false" />
+        <span aria-hidden="true">🌞/🌙</span>
+      </label>
+    </div>
+    <h1 id="calcTitle">Calculator</h1>
+  </header>
+
+  <main>
+  <section class="calculator" aria-label="Calculator" role="region">
+    <h1 id="calcTitle">Calculator</h1>
+    <input type="text" id="display" readonly aria-label="Calculator display" />
+
+      <div class="buttons" role="group" aria-label="Calculator buttons">
+        <button class="btn" data-value="7" tabindex="0" aria-label="7">7</button>
+        <button class="btn" data-value="8" tabindex="0" aria-label="8">8</button>
+        <button class="btn" data-value="9" tabindex="0" aria-label="9">9</button>
+        <button class="btn operator" data-value="/" tabindex="0" aria-label="Divide">÷</button>
+
+        <button class="btn" data-value="4" tabindex="0" aria-label="4">4</button>
+        <button class="btn" data-value="5" tabindex="0" aria-label="5">5</button>
+        <button class="btn" data-value="6" tabindex="0" aria-label="6">6</button>
+        <button class="btn operator" data-value="*" tabindex="0" aria-label="Multiply">×</button>
+
+        <button class="btn" data-value="1" tabindex="0" aria-label="1">1</button>
+        <button class="btn" data-value="2" tabindex="0" aria-label="2">2</button>
+        <button class="btn" data-value="3" tabindex="0" aria-label="3">3</button>
+        <button class="btn operator" data-value="-" tabindex="0" aria-label="Subtract">−</button>
+
+        <button class="btn" data-value="0" tabindex="0" aria-label="0">0</button>
+        <button class="btn" data-value="." tabindex="0" aria-label="Decimal">.</button>
+        <button class="btn equal" id="equals" tabindex="0" aria-label="Equals">=</button>
+        <button class="btn operator" data-value="+" tabindex="0" aria-label="Add">+</button>
+
+        <button class="btn special" id="sqrt" tabindex="0" aria-label="Square root">√</button>
+        <button class="btn special" id="percent" tabindex="0" aria-label="Percent">%</button>
+        <button class="btn clear" id="clear" tabindex="0" aria-label="Clear">C</button>
+      </div>
+
+      <section class="history" aria-label="Calculation History" role="region">
+        <h2>History</h2>
+        <button id="clearHistory" tabindex="0" aria-label="Clear history">Clear History</button>
+        <ul id="historyList" aria-live="polite"></ul>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
